@@ -16,7 +16,7 @@ describe("describeNoteDraft", () => {
   it("cannot save a draft of only whitespace", () => {
     const state = describeNoteDraft("   \n ", null);
     expect(state.canSave).toBe(false);
-    expect(state.length).toBe(5);
+    expect(state.length).toBe(0);
   });
 
   it("can save a new draft with text in it", () => {
@@ -47,8 +47,8 @@ describe("describeNoteDraft", () => {
     expect(state.canSave).toBe(false);
   });
 
-  it("counts the draft as typed, whitespace included", () => {
-    expect(describeNoteDraft(" ab ", null).length).toBe(4);
+  it("counts what will be saved, without surrounding whitespace", () => {
+    expect(describeNoteDraft(" ab ", null).length).toBe(2);
   });
 
   it("allows a note exactly at the limit", () => {
@@ -67,5 +67,6 @@ describe("describeNoteDraft", () => {
     const state = describeNoteDraft(` ${"a".repeat(MAX_NOTE_LENGTH)} `, null);
     expect(state.tooLong).toBe(false);
     expect(state.canSave).toBe(true);
+    expect(state.length).toBe(MAX_NOTE_LENGTH);
   });
 });

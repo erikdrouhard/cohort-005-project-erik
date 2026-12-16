@@ -1,7 +1,10 @@
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
 
 export type NoteDraftState = {
-  /** Characters in the draft, as the Student sees them in the counter. */
+  /**
+   * Characters the server will store: the trimmed draft, so the counter and
+   * `tooLong` never disagree.
+   */
   length: number;
   maxLength: number;
   tooLong: boolean;
@@ -21,7 +24,7 @@ export function describeDraft(
   const unsaved = trimmed !== (savedBody ?? "");
 
   return {
-    length: draft.length,
+    length: trimmed.length,
     maxLength: MAX_NOTE_LENGTH,
     tooLong,
     unsaved,
