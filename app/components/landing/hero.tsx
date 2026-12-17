@@ -72,21 +72,19 @@ function HeroButtons({ actions }: { actions: HeroActions }) {
 function HeroStats({ stats }: { stats: CatalogueStat[] }) {
   return (
     <dl className="mt-12 flex gap-10 border-t border-border pt-6">
-      {stats.map((stat) => (
-        <div key={stat.label}>
-          <dt className="sr-only">{stat.label}</dt>
+      {[...stats, SELF_PACED].map((stat) => (
+        // The label is the term and the figure its description, but the
+        // figure reads first on screen, so the column is reversed.
+        <div key={stat.label} className="flex flex-col-reverse">
+          <dt className="text-sm text-muted-foreground">{stat.label}</dt>
           <dd className="text-3xl font-bold tracking-tight">{stat.value}</dd>
-          <dd className="text-sm text-muted-foreground">{stat.label}</dd>
         </div>
       ))}
-      <div>
-        <dt className="sr-only">pace</dt>
-        <dd className="text-3xl font-bold tracking-tight">Any time</dd>
-        <dd className="text-sm text-muted-foreground">self-paced</dd>
-      </div>
     </dl>
   );
 }
+
+const SELF_PACED: CatalogueStat = { value: "Any time", label: "self-paced" };
 
 function HeroCourseCard({ course }: { course: HeroCourse }) {
   return (
