@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalogueStats, heroActions, LANDING_COURSE_LIMIT } from "../index";
 
 describe("heroActions", () => {
-  it("sends a visitor to the catalogue and offers an account", () => {
+  it("sends someone signed out to the catalogue and offers an account", () => {
     expect(heroActions(false)).toEqual({
       primary: { label: "Browse courses", to: "/courses" },
       secondary: { label: "Create a free account", to: "/signup" },

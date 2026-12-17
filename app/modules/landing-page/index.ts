@@ -10,9 +10,8 @@ export type { CatalogueStat, HeroAction, HeroActions } from "./lib/hero";
 export const LANDING_COURSE_LIMIT = 50;
 
 /**
- * The two buttons in the landing page hero. A visitor is sent to the
- * catalogue and offered an account; a signed-in person is sent back to
- * their dashboard.
+ * The two buttons in the landing page hero. Someone signed in already has
+ * an account, so their second button is the catalogue, not sign-up.
  */
 export function heroActions(signedIn: boolean) {
   return actionsFor(signedIn);
