@@ -72,7 +72,7 @@ function HeroButtons({ actions }: { actions: HeroActions }) {
 
 function HeroStats({ stats }: { stats: CatalogueStat[] }) {
   return (
-    <dl className="mt-12 flex gap-10 border-t border-border pt-6">
+    <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-6 border-t border-border pt-6">
       {[...stats, SELF_PACED].map((stat) => (
         // The label is the term and the figure its description, but the
         // figure reads first on screen, so the column is reversed.
